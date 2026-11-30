@@ -27,6 +27,8 @@ updates:
           - "utoipa-*"
   - package-ecosystem: "npm"
     directories:
+      - fe-angular-material
+      - fe-react-mui
       - ms-node-express
     schedule:
       interval: "weekly"

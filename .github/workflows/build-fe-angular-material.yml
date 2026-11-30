@@ -1,0 +1,28 @@
+name: Build fe-angular-material
+
+on:
+  push:
+    paths:
+      - 'fe-angular-material/**'
+      - '.github/workflows/build-fe-angular-material.yml'
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v7
+
+    - name: Set up Docker Buildx
+      uses: docker/setup-buildx-action@v4
+
+    - name: Build Docker image
+      uses: docker/build-push-action@v7
+      with:
+        context: ./fe-angular-material
+        file: ./fe-angular-material/Dockerfile.multi
+        tags: ghcr.io/polifr/yatc-project/fe-angular-material:latest
+        cache-from: type=gha,scope=polifr-yatc-project-fe-angular-material
+        cache-to: type=gha,mode=max,scope=polifr-yatc-project-fe-angular-material
