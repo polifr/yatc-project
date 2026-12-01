@@ -11,8 +11,8 @@ updates:
       springframework:
         applies-to: version-updates
         patterns:
-          - "spring-boot-starter-parent"
-          - "spring-cloud-dependencies"
+          - "org.springframework.boot:spring-boot-starter-parent"
+          - "org.springframework.cloud:spring-cloud-dependencies"
   - package-ecosystem: "cargo"
     directories:
       - ms-rust-axum
