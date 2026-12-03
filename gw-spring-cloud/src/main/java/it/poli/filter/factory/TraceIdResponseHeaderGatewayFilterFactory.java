@@ -2,14 +2,13 @@ package it.poli.filter.factory;
 
 import static org.springframework.cloud.gateway.support.GatewayToStringStyler.filterToStringCreator;
 
+import io.micrometer.tracing.TraceContext;
 import io.micrometer.tracing.Tracer;
 import java.util.Collections;
 import java.util.List;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.cloud.gateway.filter.GatewayFilter;
 import org.springframework.cloud.gateway.filter.GatewayFilterChain;
 import org.springframework.cloud.gateway.filter.factory.AbstractGatewayFilterFactory;
-import org.springframework.cloud.gateway.support.ServerWebExchangeUtils;
 import org.springframework.stereotype.Component;
 import org.springframework.web.server.ServerWebExchange;
 import reactor.core.publisher.Mono;
@@ -18,10 +17,11 @@ import reactor.core.publisher.Mono;
 public class TraceIdResponseHeaderGatewayFilterFactory
     extends AbstractGatewayFilterFactory<AbstractGatewayFilterFactory.NameConfig> {
 
-  @Autowired private Tracer tracer;
+  private final Tracer tracer;
 
-  public TraceIdResponseHeaderGatewayFilterFactory() {
+  public TraceIdResponseHeaderGatewayFilterFactory(Tracer tracer) {
     super(NameConfig.class);
+    this.tracer = tracer;
   }
 
   @Override
@@ -48,14 +48,9 @@ public class TraceIdResponseHeaderGatewayFilterFactory
   }
 
   void addHeader(ServerWebExchange exchange, NameConfig config) {
-    if (!exchange.getResponse().isCommitted()) {
-      exchange
-          .getResponse()
-          .getHeaders()
-          .add(
-              config.getName(),
-              ServerWebExchangeUtils.expand(
-                  exchange, tracer.currentTraceContext().context().traceId()));
+    TraceContext context = tracer.currentTraceContext().context();
+    if (context != null && !exchange.getResponse().isCommitted()) {
+      exchange.getResponse().getHeaders().add(config.getName(), context.traceId());
     }
   }
 }
