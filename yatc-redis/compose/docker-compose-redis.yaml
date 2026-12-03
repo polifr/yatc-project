@@ -1,0 +1,27 @@
+services:
+  yatc-redis:
+    image: redis:${REDIS_VERSION}
+    container_name: yatc-redis
+    hostname: ${REDIS_HOST}
+    restart: unless-stopped
+    command: [ "redis-server", "--maxmemory", "96mb" ]
+    deploy:
+      resources:
+        limits:
+          cpus: "0.25"
+          memory: 128M
+        reservations:
+          cpus: "0.01"
+          memory: 20M
+    environment:
+      TZ: "Europe/Rome"
+    healthcheck:
+      test: [ "CMD-SHELL", "redis-cli ping | grep -q PONG" ]
+      start_period: 10s
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    expose:
+      - 6379
+    networks:
+      - yatc-internal-network

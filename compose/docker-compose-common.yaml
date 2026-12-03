@@ -1,0 +1,10 @@
+name: yatc-cluster
+
+networks:
+  yatc-public-network:
+    driver: bridge
+    name: yatc-public-network
+  yatc-internal-network:
+    driver: bridge
+    internal: true
+    name: yatc-internal-network
