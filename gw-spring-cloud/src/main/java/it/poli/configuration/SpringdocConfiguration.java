@@ -31,13 +31,12 @@ public class SpringdocConfiguration {
             .map(RouteDefinition::getId)
             .filter(id -> id.matches(".*-openapi"))
             .map(id -> id.replace("-openapi", ""))
-            .forEach(
-                id -> {
-                  log.debug("Aggiunta gruppo {}", id);
-                  GroupConfig groupConfig = new GroupConfig();
-                  groupConfig.setGroup(id);
-                  groupConfig.setDisplayName(id);
-                  springDocConfigProperties.addGroupConfig(groupConfig);
-                });
+            .forEach(id -> {
+              log.debug("Aggiunta gruppo {}", id);
+              GroupConfig groupConfig = new GroupConfig();
+              groupConfig.setGroup(id);
+              groupConfig.setDisplayName(id);
+              springDocConfigProperties.addGroupConfig(groupConfig);
+            });
   }
 }

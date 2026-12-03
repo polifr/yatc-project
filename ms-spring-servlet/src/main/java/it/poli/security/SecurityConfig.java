@@ -26,24 +26,22 @@ public class SecurityConfig {
         .httpBasic(AbstractHttpConfigurer::disable)
         .logout(AbstractHttpConfigurer::disable)
         .csrf(AbstractHttpConfigurer::disable)
-        .authorizeHttpRequests(
-            authorize ->
-                authorize
-                    .requestMatchers(
-                        EndpointRequest.to(
-                            HealthEndpoint.class,
-                            InfoEndpoint.class,
-                            MetricsEndpoint.class,
-                            PrometheusScrapeEndpoint.class))
-                    .permitAll())
-        .authorizeHttpRequests(
-            authorize ->
-                authorize
-                    .requestMatchers(
-                        mvc.matcher("/v3/api-docs/**"),
-                        mvc.matcher("/swagger-ui.html"),
-                        mvc.matcher("/swagger-ui/**"))
-                    .permitAll())
+        .authorizeHttpRequests(authorize ->
+            authorize
+                .requestMatchers(
+                    EndpointRequest.to(
+                        HealthEndpoint.class,
+                        InfoEndpoint.class,
+                        MetricsEndpoint.class,
+                        PrometheusScrapeEndpoint.class))
+                .permitAll())
+        .authorizeHttpRequests(authorize ->
+            authorize
+                .requestMatchers(
+                    mvc.matcher("/v3/api-docs/**"),
+                    mvc.matcher("/swagger-ui.html"),
+                    mvc.matcher("/swagger-ui/**"))
+                .permitAll())
         .authorizeHttpRequests(authorize -> authorize.anyRequest().authenticated()) // Default
         .oauth2ResourceServer(rs -> rs.jwt(withDefaults()))
         .build();

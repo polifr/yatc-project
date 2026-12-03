@@ -20,16 +20,15 @@ public class CsrfHeaderFilter implements WebFilter {
             .orElse(Mono.empty());
 
     return csrfToken
-        .doOnSuccess(
-            (CsrfToken token) -> {
-              ResponseCookie cookie =
-                  ResponseCookie.from("XSRF-TOKEN", token.getToken())
-                      .maxAge(Duration.ofHours(1))
-                      .httpOnly(false)
-                      .path("/")
-                      .build();
-              exchange.getResponse().getCookies().set("XSRF-TOKEN", cookie);
-            })
+        .doOnSuccess((CsrfToken token) -> {
+          ResponseCookie cookie =
+              ResponseCookie.from("XSRF-TOKEN", token.getToken())
+                  .maxAge(Duration.ofHours(1))
+                  .httpOnly(false)
+                  .path("/")
+                  .build();
+          exchange.getResponse().getCookies().set("XSRF-TOKEN", cookie);
+        })
         .then(chain.filter(exchange));
   }
 }

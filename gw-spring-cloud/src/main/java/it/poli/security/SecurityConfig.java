@@ -43,31 +43,28 @@ public class SecurityConfig {
     http.formLogin(FormLoginSpec::disable);
     http.httpBasic(HttpBasicSpec::disable);
 
-    http.authorizeExchange(
-        exchange ->
-            exchange
-                .matchers(
-                    EndpointRequest.to(
-                        InfoEndpoint.class,
-                        HealthEndpoint.class,
-                        MetricsEndpoint.class,
-                        PrometheusScrapeEndpoint.class))
-                .permitAll());
+    http.authorizeExchange(exchange ->
+        exchange
+            .matchers(
+                EndpointRequest.to(
+                    InfoEndpoint.class,
+                    HealthEndpoint.class,
+                    MetricsEndpoint.class,
+                    PrometheusScrapeEndpoint.class))
+            .permitAll());
 
     http.authorizeExchange(exchange -> exchange.anyExchange().authenticated());
 
     http.oauth2Login(Customizer.withDefaults());
 
-    http.csrf(
-        csrf ->
-            csrf.csrfTokenRepository(CookieServerCsrfTokenRepository.withHttpOnlyFalse())
-                .csrfTokenRequestHandler(new ServerCsrfTokenRequestAttributeHandler()));
+    http.csrf(csrf ->
+        csrf.csrfTokenRepository(CookieServerCsrfTokenRepository.withHttpOnlyFalse())
+            .csrfTokenRequestHandler(new ServerCsrfTokenRequestAttributeHandler()));
 
-    http.logout(
-        logout ->
-            logout
-                .logoutUrl("/logout")
-                .logoutSuccessHandler(oidcLogoutSuccessHandler(clientRegistrationRepository)));
+    http.logout(logout ->
+        logout
+            .logoutUrl("/logout")
+            .logoutSuccessHandler(oidcLogoutSuccessHandler(clientRegistrationRepository)));
 
     return http.build();
   }
