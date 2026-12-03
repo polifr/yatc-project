@@ -24,10 +24,8 @@ public class BridgeController {
   public Mono<ResponseEntity<String>> springServlettestV1() {
     return msSpringServletClient
         .getTestV1()
-        .map(
-            response ->
-                StringUtils.join(
-                    "This is a Spring Reactive microservice calling Servlet: ", response))
+        .map(response ->
+            StringUtils.join("This is a Spring Reactive microservice calling Servlet: ", response))
         .map(response -> ResponseEntity.ok(response));
   }
 
@@ -35,9 +33,8 @@ public class BridgeController {
   public Mono<ResponseEntity<String>> rustAxumtestV1() {
     return msRustAxumClient
         .getTestV1()
-        .map(
-            response ->
-                StringUtils.join("This is a Spring Reactive microservice calling Rust: ", response))
+        .map(response ->
+            StringUtils.join("This is a Spring Reactive microservice calling Rust: ", response))
         .map(response -> ResponseEntity.ok(response));
   }
 }

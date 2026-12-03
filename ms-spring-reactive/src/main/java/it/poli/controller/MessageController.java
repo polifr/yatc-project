@@ -22,14 +22,13 @@ public class MessageController {
 
   @PostMapping("/v1")
   public Mono<ResponseEntity<Void>> sendMessage(@RequestBody Mono<MessageModel> mono) {
-    return mono.map(
-        message -> {
-          log.debug("Ricevuta richiesta di invio del messaggio >{}<", message);
-          boolean ret =
-              onPostEventProducer.publishTestEvent(
-                  TestEvent.builder().message(message.getMessageBody()).build());
-          log.debug("Esito di invio del messaggio >{}<", ret);
-          return ret ? ResponseEntity.ok().build() : ResponseEntity.internalServerError().build();
-        });
+    return mono.map(message -> {
+      log.debug("Ricevuta richiesta di invio del messaggio >{}<", message);
+      boolean ret =
+          onPostEventProducer.publishTestEvent(
+              TestEvent.builder().message(message.getMessageBody()).build());
+      log.debug("Esito di invio del messaggio >{}<", ret);
+      return ret ? ResponseEntity.ok().build() : ResponseEntity.internalServerError().build();
+    });
   }
 }

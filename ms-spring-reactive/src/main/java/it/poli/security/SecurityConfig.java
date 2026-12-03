@@ -28,21 +28,19 @@ public class SecurityConfig {
         .httpBasic(HttpBasicSpec::disable)
         .logout(LogoutSpec::disable)
         .csrf(CsrfSpec::disable)
-        .authorizeExchange(
-            authorize ->
-                authorize
-                    .matchers(
-                        EndpointRequest.to(
-                            HealthEndpoint.class,
-                            InfoEndpoint.class,
-                            MetricsEndpoint.class,
-                            PrometheusScrapeEndpoint.class))
-                    .permitAll())
-        .authorizeExchange(
-            authorize ->
-                authorize
-                    .pathMatchers("/v3/api-docs/**", "/swagger-ui.html", "/swagger-ui/**")
-                    .permitAll())
+        .authorizeExchange(authorize ->
+            authorize
+                .matchers(
+                    EndpointRequest.to(
+                        HealthEndpoint.class,
+                        InfoEndpoint.class,
+                        MetricsEndpoint.class,
+                        PrometheusScrapeEndpoint.class))
+                .permitAll())
+        .authorizeExchange(authorize ->
+            authorize
+                .pathMatchers("/v3/api-docs/**", "/swagger-ui.html", "/swagger-ui/**")
+                .permitAll())
         .authorizeExchange(authorize -> authorize.anyExchange().authenticated())
         .oauth2ResourceServer(rs -> rs.jwt(withDefaults()))
         .build();
