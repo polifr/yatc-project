@@ -22,6 +22,8 @@ spring:
     banner-mode: off
   application:
     name: gw-spring-cloud
+  reactor:
+    context-propagation: auto
   cloud:
     gateway:
       server:
