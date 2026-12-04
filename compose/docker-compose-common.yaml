@@ -35,9 +35,9 @@ services:
         aliases:
           - yatc-site
           - yatc-keycloak
-    depends_on:
-      gw-spring-cloud:
-        condition: service_started
+#    depends_on:
+#      gw-spring-cloud:
+#        condition: service_started
 
 networks:
   yatc-public-network:
