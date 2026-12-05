@@ -7,7 +7,7 @@ services:
       dockerfile: Dockerfile.compose
       args:
         NGINX_VERSION: ${NGINX_VERSION}
-    image: yatc-nginx-proxy:latest
+    image: yatc/yatc-nginx-proxy:latest
     container_name: yatc-nginx-proxy
     restart: unless-stopped
     ports:
