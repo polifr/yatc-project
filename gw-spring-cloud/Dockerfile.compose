@@ -1,0 +1,35 @@
+# syntax=docker/dockerfile:1
+
+# Stage 1 - Dipendenze + compilazione
+FROM maven:3-eclipse-temurin-25 AS builder
+WORKDIR /opt/maven
+
+# Solo il pom: questo layer cambia solo se cambiano le dipendenze
+COPY pom.xml ./
+RUN --mount=type=cache,target=/root/.m2 \
+    mvn -B dependency:go-offline
+
+# Solo i sorgenti: da qui in poi si invalida solo con modifiche al codice
+COPY src ./src
+RUN --mount=type=cache,target=/root/.m2 \
+    mvn -B -Dmaven.test.skip=true clean verify \
+ && cp target/*.jar /opt/app.jar
+
+# Stage 2 - Immagine finale
+FROM eclipse-temurin:25-jre AS final
+
+ENV TZ="Europe/Rome" \
+    SPRING_JMX_ENABLED=false
+
+WORKDIR /opt/app
+
+RUN groupadd -g 2222 -r yatcusr \
+ && useradd -u 2222 -g 2222 --no-log-init -r yatcusr
+
+COPY --from=builder --chown=2222:2222 /opt/app.jar /opt/app/app.jar
+
+USER 2222:2222
+
+EXPOSE 8080 18080
+
+ENTRYPOINT ["java", "-jar", "/opt/app/app.jar", "--spring.profiles.active=docker"]
