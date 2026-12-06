@@ -35,8 +35,8 @@ services:
       timeout: 5s
       retries: 60
     networks:
-      - yatc-public-network
-      - yatc-internal-network
+    - yatc-public-network
+    - yatc-internal-network
 
   yatc-nginx-proxy:
     depends_on:
