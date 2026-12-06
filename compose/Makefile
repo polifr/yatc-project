@@ -5,7 +5,8 @@ export NGINX_VERSION := 1.31-alpine-slim
 COMPOSE := docker compose \
 	-f docker-compose-common.yaml \
 	-f ../yatc-keycloak/compose/docker-compose-keycloak.yaml \
-	-f ../yatc-redis/compose/docker-compose-redis.yaml
+	-f ../yatc-redis/compose/docker-compose-redis.yaml \
+	-f ../gw-spring-cloud/compose/docker-compose-gw-spring-gateway.yaml
 
 start-basic:
 	$(COMPOSE) \
