@@ -2,7 +2,9 @@ services:
   yatc-kafka:
     build:
       context: ..
-      dockerfile: Dockerfile.k8s
+      dockerfile: Dockerfile.compose
+      args:
+        KAFKA_VERSION: ${KAFKA_VERSION}
     image: yatc/yatc-kafka:latest
     container_name: ${KAFKA_HOST}
     hostname: ${KAFKA_HOST}

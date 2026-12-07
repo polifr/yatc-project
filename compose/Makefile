@@ -1,3 +1,4 @@
+export KAFKA_VERSION := 4.3.2
 export KEYCLOAK_VERSION := 26.8.2
 export REDIS_VERSION := 8-alpine
 export NGINX_VERSION := 1.31-alpine-slim
