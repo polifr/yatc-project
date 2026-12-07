@@ -2,7 +2,7 @@ services:
   gw-spring-cloud:
     build:
       context: ..
-      dockerfile: Dockerfile.compose                    
+      dockerfile: Dockerfile.compose
     image: yatc/gw-spring-cloud:latest
     container_name: "gw-spring-cloud"
     hostname: gw-spring-cloud
