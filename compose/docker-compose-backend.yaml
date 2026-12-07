@@ -1,0 +1,2 @@
+include:
+- ../yatc-kafka/compose/docker-compose-kafka.yaml

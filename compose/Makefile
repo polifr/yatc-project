@@ -2,8 +2,14 @@ export KEYCLOAK_VERSION := 26.8.2
 export REDIS_VERSION := 8-alpine
 export NGINX_VERSION := 1.31-alpine-slim
 
-COMPOSE := docker compose \
-	-f docker-compose-basic.yaml
+COMPOSE := docker compose -f docker-compose-basic.yaml
+
+ifneq ($(filter enable-backend,$(MAKECMDGOALS)),)
+COMPOSE += -f docker-compose-backend.yaml
+endif
+
+enable-backend:
+	@:
 
 start-basic:
 	$(COMPOSE) \
