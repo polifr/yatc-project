@@ -29,12 +29,12 @@ services:
           - yatc-site
 #          - yatc-alloy
 #          - yatc-grafana
-          - yatc-keycloak
+#          - yatc-keycloak
 #          - yatc-prometheus
       yatc-internal-network:
         aliases:
           - yatc-site
-          - yatc-keycloak
+#          - yatc-keycloak
     depends_on:
       gw-spring-cloud:
         condition: service_started
