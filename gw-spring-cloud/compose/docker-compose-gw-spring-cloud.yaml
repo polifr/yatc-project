@@ -7,14 +7,14 @@ services:
     container_name: "gw-spring-cloud"
     hostname: gw-spring-cloud
     restart: unless-stopped
-    deploy:
-      resources:
-        limits:
-          cpus: "0.5"
-          memory: 512M
-        reservations:
-          cpus: "0.1"
-          memory: 100M
+#    deploy:
+#      resources:
+#        limits:
+#          cpus: "0.5"
+#          memory: 512M
+#        reservations:
+#          cpus: "0.1"
+#          memory: 100M
     environment:
       TZ: "Europe/Rome"
     ports:
