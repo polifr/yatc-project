@@ -1,0 +1,5 @@
+include:
+- docker-compose-common.yaml
+- ../yatc-keycloak/compose/docker-compose-keycloak.yaml
+- ../yatc-redis/compose/docker-compose-redis.yaml
+- ../gw-spring-cloud/compose/docker-compose-gw-spring-cloud.yaml
