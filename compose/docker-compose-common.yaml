@@ -32,19 +32,12 @@ services:
       timeout: 5s
       retries: 30
     networks:
-      yatc-public-network:
-        aliases:
-          - yatc-site
-#          - yatc-alloy
-#          - yatc-grafana
-#          - yatc-keycloak
-#          - yatc-prometheus
-      yatc-internal-network:
-        aliases:
-          - yatc-site
-#          - yatc-keycloak
+    - yatc-public-network
+    - yatc-internal-network
     depends_on:
       gw-spring-cloud:
+        condition: service_started
+      yatc-keycloak:
         condition: service_started
 
 networks:
