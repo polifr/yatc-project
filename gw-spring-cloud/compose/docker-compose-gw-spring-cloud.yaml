@@ -21,14 +21,14 @@ services:
     - 8080:8080
     - 18080:18080
     networks:
-    - yatc-public-network
     - yatc-internal-network
     healthcheck:
       test: ["CMD", "curl", "--fail", "--silent", "http://localhost:18080/actuator/health/readiness"]
-      start_period: 10s
+      start_period: 180s
+      start_interval: 5s
       interval: 10s
-      timeout: 5s
-      retries: 30
+      timeout: 10s
+      retries: 6
     depends_on:
       yatc-redis:
         condition: service_healthy
