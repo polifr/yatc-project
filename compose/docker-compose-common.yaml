@@ -10,6 +10,14 @@ services:
     image: yatc/yatc-nginx-proxy:latest
     container_name: yatc-nginx-proxy
     restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          cpus: "0.25"
+          memory: 128M
+        reservations:
+          cpus: "0.01"
+          memory: 20M
     ports:
       - 80:80
       - 443:443
