@@ -24,7 +24,7 @@ services:
     - yatc-public-network
     - yatc-internal-network
     healthcheck:
-      test: "curl --fail --silent localhost:18080/actuator/health | grep UP || exit 1"
+      test: ["CMD", "curl", "--fail", "--silent", "http://localhost:18080/actuator/health/readiness"]
       start_period: 10s
       interval: 10s
       timeout: 5s
