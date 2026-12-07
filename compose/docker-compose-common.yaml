@@ -27,10 +27,10 @@ services:
       - ./yatc-nginx-proxy/config/includes/common:/etc/nginx/includes/common:ro
     healthcheck:
       test: ["CMD", "curl", "-k", "-f", "https://localhost"]
-      start_period: 10s
+      start_period: 20s
       interval: 10s
       timeout: 5s
-      retries: 10
+      retries: 30
     networks:
       yatc-public-network:
         aliases:
