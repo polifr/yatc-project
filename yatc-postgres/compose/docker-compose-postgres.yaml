@@ -31,6 +31,6 @@ services:
     - 5432:5432
     volumes:
     - ../init/pg-init.sql:/docker-entrypoint-initdb.d/pg-init.sql
-    - nc-postgres-volume:/var/lib/postgresql/18/docker
+    - yatc-postgres-volume:/var/lib/postgresql/18/docker
     networks:
     - yatc-internal-network
