@@ -1,2 +1,3 @@
 include:
 - ../yatc-kafka/compose/docker-compose-kafka.yaml
+- ../yatc-postgres/compose/docker-compose-postgres.yaml

@@ -1,0 +1,31 @@
+services:
+  yatc-postgres:
+    image: postgres:${POSTGRES_VERSION}
+    container_name: "yatc-postgres"
+    hostname: ${POSTGRES_HOST}
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 512M
+        reservations:
+          cpus: "0.05"
+          memory: 50M
+    healthcheck:
+      test: ["CMD-SHELL", "psql -h 127.0.0.1 -U $${POSTGRES_USER} -d $${POSTGRES_USER} -tAc 'SELECT 1' || exit 1"]
+      start_period: 180s
+      start_interval: 5s
+      interval: 10s
+      timeout: 10s
+      retries: 6
+    environment:
+      TZ: Europe/Rome
+      POSTGRES_USER: ${POSTGRES_ADMIN_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_ADMIN_PASSWORD}
+    ports:
+    - 5432:5432
+    volumes:
+    - ../init/pg-init.sql:/docker-entrypoint-initdb.d/pg-init.sql
+    networks:
+    - yatc-internal-network
