@@ -29,14 +29,15 @@ create-certificates:
 	mkdir -p yatc-nginx-proxy/certs
 	openssl req \
 	    -x509 \
-	    -newkey rsa:2048 \
-	    -sha256 \
-	    -days 825 \
+	    -newkey ec \
+		-pkeyopt ec_paramgen_curve:P-384 \
+	    -sha384 \
+	    -days 90 \
 	    -nodes \
 	    -keyout yatc-nginx-proxy/certs/yatc.local.key \
 	    -out yatc-nginx-proxy/certs/yatc.local.crt \
 	    -subj "/CN=yatc-site" \
 	    -addext "subjectAltName=DNS:yatc-site" \
 	    -addext "basicConstraints=critical,CA:FALSE" \
-	    -addext "keyUsage=digitalSignature,keyEncipherment" \
+	    -addext "keyUsage=digitalSignature" \
 	    -addext "extendedKeyUsage=serverAuth"
