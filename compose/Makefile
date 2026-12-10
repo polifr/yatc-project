@@ -6,11 +6,11 @@ export REDIS_VERSION := 8-alpine
 
 COMPOSE := docker compose -f docker-compose-basic.yaml
 
-ifneq ($(filter enable-backend,$(MAKECMDGOALS)),)
+ifneq ($(filter with-backend,$(MAKECMDGOALS)),)
 COMPOSE += -f docker-compose-backend.yaml
 endif
 
-enable-backend:
+with-backend:
 	@:
 
 start-basic:
