@@ -6,6 +6,7 @@ export NGINX_VERSION := 1.31-alpine-slim
 export NODE_VERSION := 26-alpine
 export POSTGRES_VERSION := 18.7-alpine
 export REDIS_VERSION := 8-alpine
+export ZAP_PROXY_VERSION := 2.17.1
 
 COMPOSE := docker compose -f docker-compose-basic.yaml
 
@@ -22,6 +23,18 @@ with-backend:
 
 with-frontend:
 	@:
+
+update:
+	docker pull eclipse-temurin:${ECLIPSE_TEMURIN_VERSION}
+	docker pull apache/kafka:${KAFKA_VERSION}
+	docker pull quay.io/keycloak/keycloak:${KEYCLOAK_VERSION}
+	docker pull maven:${MAVEN_VERSION}
+	docker pull nginx:${NGINX_VERSION}
+	docker pull node:${NODE_VERSION}
+	docker pull postgres:${POSTGRES_VERSION}
+	docker pull redis:${REDIS_VERSION}
+	docker pull zaproxy/zap-stable:${ZAP_PROXY_VERSION}
+	docker image prune -f
 
 start-basic:
 	$(COMPOSE) \
