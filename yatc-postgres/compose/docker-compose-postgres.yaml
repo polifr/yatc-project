@@ -18,7 +18,7 @@ services:
           memory: 50M
     healthcheck:
       test: ["CMD-SHELL", "psql -h 127.0.0.1 -U $${POSTGRES_USER} -d $${POSTGRES_USER} -tAc 'SELECT 1' || exit 1"]
-      start_period: 180s
+      start_period: 300s
       start_interval: 5s
       interval: 10s
       timeout: 10s

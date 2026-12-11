@@ -26,7 +26,7 @@ services:
     - yatc-internal-network
     healthcheck:
       test: ["CMD", "curl", "--fail", "--silent", "http://localhost:8080/actuator/health/readiness"]
-      start_period: 180s
+      start_period: 300s
       start_interval: 5s
       interval: 10s
       timeout: 10s

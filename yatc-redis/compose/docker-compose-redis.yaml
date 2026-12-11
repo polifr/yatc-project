@@ -17,7 +17,7 @@ services:
       TZ: "Europe/Rome"
     healthcheck:
       test: [ "CMD-SHELL", "redis-cli ping | grep -q PONG" ]
-      start_period: 180s
+      start_period: 300s
       start_interval: 5s
       interval: 10s
       timeout: 10s
