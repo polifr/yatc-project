@@ -33,6 +33,13 @@ reset-basic:
 	$(COMPOSE) \
 		down -v
 
+clean-all:
+	$(COMPOSE) \
+		-f docker-compose-backend.yaml \
+		-f docker-compose-frontend.yaml \
+		down -v
+
+
 create-certificates:
 	mkdir -p yatc-nginx-proxy/certs
 	openssl req \
