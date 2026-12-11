@@ -3,6 +3,9 @@ services:
     build:
       context: ..
       dockerfile: Dockerfile.compose
+      args:
+        ECLIPSE_TEMURIN_VERSION: ${ECLIPSE_TEMURIN_VERSION}
+        MAVEN_VERSION: ${MAVEN_VERSION}
     image: yatc/gw-spring-cloud:latest
     container_name: "gw-spring-cloud"
     hostname: gw-spring-cloud

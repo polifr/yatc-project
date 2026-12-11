@@ -1,5 +1,8 @@
+ARG ECLIPSE_TEMURIN_VERSION
+ARG MAVEN_VERSION
+
 # Stage 1 - Dipendenze + compilazione
-FROM maven:3-eclipse-temurin-25 AS builder
+FROM maven:${MAVEN_VERSION:-3-eclipse-temurin-25} AS builder
 WORKDIR /opt/maven
 
 # Solo il pom: questo layer cambia solo se cambiano le dipendenze
@@ -14,7 +17,7 @@ RUN --mount=type=cache,target=/root/.m2 \
  && cp target/*.jar /opt/app.jar
 
 # Stage 2 - Immagine finale
-FROM eclipse-temurin:25-jre AS final
+FROM eclipse-temurin:${ECLIPSE_TEMURIN_VERSION:-25-jre} AS final
 
 ENV TZ="Europe/Rome" \
     SPRING_JMX_ENABLED=false

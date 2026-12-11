@@ -1,8 +1,10 @@
+export ECLIPSE_TEMURIN_VERSION := 25-jre
 export KAFKA_VERSION := 4.3.2
 export KEYCLOAK_VERSION := 26.8.2
-export POSTGRES_VERSION := 18.7-alpine
+export MAVEN_VERSION := 3-eclipse-temurin-25
 export NGINX_VERSION := 1.31-alpine-slim
 export NODE_VERSION := 26-alpine
+export POSTGRES_VERSION := 18.7-alpine
 export REDIS_VERSION := 8-alpine
 
 COMPOSE := docker compose -f docker-compose-basic.yaml
