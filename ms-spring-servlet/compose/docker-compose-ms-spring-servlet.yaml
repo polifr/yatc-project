@@ -1,0 +1,40 @@
+services:
+  ms-spring-servlet:
+    build:
+      context: ..
+      dockerfile: Dockerfile.compose
+    image: yatc/ms-spring-servlet:latest
+    container_name: "ms-spring-servlet"
+    hostname: ms-spring-servlet
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 512M
+        reservations:
+          cpus: "0.1"
+          memory: 100M
+    environment:
+      TZ: "Europe/Rome"
+      YATC_DATASOURCE_JDBC_URL: ${}
+      YATC_DATASOURCE_USERNAME: ${}
+      YATC_DATASOURCE_PASSWORD: ${}
+    ports:
+    - 8080:8080
+    networks:
+    - yatc-internal-network
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "--silent", "http://localhost:8080/actuator/health/readiness"]
+      start_period: 180s
+      start_interval: 5s
+      interval: 10s
+      timeout: 10s
+      retries: 6
+    depends_on:
+      yatc-redis:
+        condition: service_healthy
+        restart: true
+      yatc-keycloak:
+        condition: service_healthy
+        restart: true
