@@ -17,9 +17,9 @@ services:
           memory: 100M
     environment:
       TZ: "Europe/Rome"
-      YATC_DATASOURCE_JDBC_URL: ${}
-      YATC_DATASOURCE_USERNAME: ${}
-      YATC_DATASOURCE_PASSWORD: ${}
+      YATC_DATASOURCE_JDBC_URL: ${POSTGRES_JDBC_URL}
+      YATC_DATASOURCE_USERNAME: ${POSTGRES_USER}
+      YATC_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD}
     ports:
     - 8080:8080
     networks:
@@ -32,9 +32,9 @@ services:
       timeout: 10s
       retries: 6
     depends_on:
-      yatc-redis:
+      yatc-kafka:
         condition: service_healthy
         restart: true
-      yatc-keycloak:
+      yatc-postgres:
         condition: service_healthy
         restart: true

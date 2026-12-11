@@ -1,3 +1,4 @@
 include:
 - ../yatc-kafka/compose/docker-compose-kafka.yaml
 - ../yatc-postgres/compose/docker-compose-postgres.yaml
+- ../ms-spring-servlet/compose/docker-compose-ms-spring-servlet.yaml
