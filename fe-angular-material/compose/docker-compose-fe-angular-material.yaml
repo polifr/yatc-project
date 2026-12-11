@@ -1,0 +1,34 @@
+services:
+  fe-angular-material:
+    build:
+      context: ..
+      dockerfile: Dockerfile.compose
+      args:
+        NGINX_VERSION: ${NGINX_VERSION}
+        NODE_VERSION: ${NODE_VERSION}
+    image: yatc/fe-angular-material:latest
+    container_name: "fe-angular-material"
+    hostname: fe-angular-material
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          cpus: "0.25"
+          memory: 128M
+        reservations:
+          cpus: "0.01"
+          memory: 20M
+    environment:
+      TZ: "Europe/Rome"
+    ports:
+    - 5001:5001
+    - 8080:8080
+    networks:
+    - yatc-internal-network
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "--silent", "http://localhost:8080/nginx_status"]
+      start_period: 300s
+      start_interval: 5s
+      interval: 10s
+      timeout: 10s
+      retries: 6

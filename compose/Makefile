@@ -2,6 +2,7 @@ export KAFKA_VERSION := 4.3.2
 export KEYCLOAK_VERSION := 26.8.2
 export POSTGRES_VERSION := 18.7-alpine
 export NGINX_VERSION := 1.31-alpine-slim
+export NODE_VERSION := 26-alpine
 export REDIS_VERSION := 8-alpine
 
 COMPOSE := docker compose -f docker-compose-basic.yaml
@@ -10,7 +11,14 @@ ifneq ($(filter with-backend,$(MAKECMDGOALS)),)
 COMPOSE += -f docker-compose-backend.yaml
 endif
 
+ifneq ($(filter with-frontend,$(MAKECMDGOALS)),)
+COMPOSE += -f docker-compose-frontend.yaml
+endif
+
 with-backend:
+	@:
+
+with-frontend:
 	@:
 
 start-basic:

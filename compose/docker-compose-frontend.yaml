@@ -1,0 +1,2 @@
+include:
+- ../fe-angular-material/compose/docker-compose-fe-angular-material.yaml
