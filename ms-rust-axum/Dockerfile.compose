@@ -1,0 +1,54 @@
+# Fase 1: Compilazione
+FROM rust:trixie AS builder
+
+# Imposta la cartella di lavoro
+WORKDIR /app
+
+# Copia il file Cargo e scarica le dipendenze
+COPY Cargo.toml Cargo.lock ./
+RUN mkdir src && echo "fn main() {}" > src/main.rs
+
+RUN --mount=type=cache,target=/usr/local/cargo/registry \
+    --mount=type=cache,target=/usr/local/cargo/git \
+    --mount=type=cache,target=/app/target \
+    cargo build --release
+
+# Copia i sorgenti effettivi e compila
+COPY ./src ./src
+
+# Aggiorna il timestamp del main.rs per forzare la compilazione
+RUN touch ./src/main.rs
+
+# La compilazione sfrutta il caching di Docker per non scaricare e compilare nuovamente le dipendenze
+RUN --mount=type=cache,target=/usr/local/cargo/registry \
+    --mount=type=cache,target=/usr/local/cargo/git \
+    --mount=type=cache,target=/app/target \
+    mkdir -p /app/tmp-docker \
+    && cargo build --release \
+    && strip /app/target/release/ms-rust-axum \
+    && cp /app/target/release/ms-rust-axum /app/tmp-docker/ms-rust-axum
+
+# Fase 2: Creazione dell'immagine finale
+FROM debian:trixie-slim AS release
+
+# Imposta la cartella di lavoro
+WORKDIR /app
+
+# Copia solo il binario compilato dalla fase precedente
+COPY --from=builder /app/tmp-docker/ms-rust-axum /app
+
+# Copia i file di configurazione
+COPY .env.* /app
+
+# Espone la porta 8080
+EXPOSE 8080
+
+# Imposta la variabile di ambiente per le configurazioni di default dell'immagine
+ENV ENV_FILENAME=".env.dc"
+
+RUN groupadd -g 2222 -r yatcusr
+RUN useradd -u 2222 -g 2222 --no-log-init -r yatcusr
+USER 2222:2222
+
+# Comando di esecuzione
+ENTRYPOINT ["/app/ms-rust-axum"]
