@@ -1,5 +1,3 @@
-name: yatc-cluster
-
 services:
   yatc-nginx-proxy:
     build:
