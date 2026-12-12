@@ -48,6 +48,12 @@ reset-basic:
 	$(COMPOSE) \
 		down -v
 
+start-all:
+	$(COMPOSE) \
+		-f docker-compose-backend.yaml \
+		-f docker-compose-frontend.yaml \
+		up -d --build --wait
+
 clean-all:
 	$(COMPOSE) \
 		-f docker-compose-backend.yaml \
