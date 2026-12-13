@@ -1,5 +1,5 @@
-COMMON_MK_DIR := $(abspath $(dir $(lastword $(MAKEFILE_LIST)))/..)
-ENV_FILE      ?= $(COMMON_MK_DIR)/../.env
+COMPOSE_MAIN_DIR := $(abspath $(dir $(lastword $(MAKEFILE_LIST)))/..)
+ENV_FILE         ?= $(COMPOSE_MAIN_DIR)/.env
 
 MODULE_DIR := $(notdir $(realpath $(CURDIR)/..))
 IMAGE_NAME ?= yatc/$(MODULE_DIR)
@@ -11,17 +11,17 @@ COMPOSE      ?= docker compose --env-file $(ENV_FILE) -f $(COMPOSE_FILE)
 
 .PHONY: build run clean up down
 
+-include ${ENV_FILE}
+export
+
 build:
 	docker build -f ../Dockerfile.compose -t $(IMAGE_NAME):$(IMAGE_TAG) ..
-
-run:
-	docker run --rm -it $(IMAGE_NAME):$(IMAGE_TAG)
 
 clean:
 	docker rmi $(IMAGE_NAME):$(IMAGE_TAG)
 
-up: build
-	$(COMPOSE) up -d --no-deps --force-recreate $(SERVICE)
+add: build
+	$(COMPOSE) up -d --wait --no-deps --force-recreate $(SERVICE)
 
-down:
-	$(COMPOSE) rm -sf $(SERVICE)
+remove:
+	$(COMPOSE) down -v
