@@ -1,0 +1,9 @@
+services:
+  ms-spring-servlet:
+    depends_on:
+      yatc-kafka:
+        condition: service_healthy
+        restart: true
+      yatc-postgres:
+        condition: service_healthy
+        restart: true
