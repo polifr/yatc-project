@@ -42,10 +42,10 @@ uuid = { version = "1.24.1", features = ["v4"] }
 rdkafka = { version = "0.40.0" }
 
 [target.'cfg(target_os = "windows")'.dependencies]
-rdkafka = { version = "0.39.0", features = ["cmake-build"] }
+rdkafka = { version = "0.40.0", features = ["cmake-build"] }
 
 # Ottimizzazioni da https://nnethercote.github.io/perf-book/build-configuration.html
 [profile.release]
 codegen-units = 1
 lto = "fat"
-strip = "symbols"
+strip = true
