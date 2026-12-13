@@ -1,0 +1,3 @@
+include:
+- ../ms-spring-servlet/compose/docker-compose.yaml
+- ../ms-spring-servlet/compose/docker-compose-deps.yaml
