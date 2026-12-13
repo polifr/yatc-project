@@ -21,7 +21,7 @@ clean:
 	docker rmi $(IMAGE_NAME):$(IMAGE_TAG)
 
 add: build
-	$(COMPOSE) up -d --wait --no-deps --force-recreate $(SERVICE)
+	$(COMPOSE) up -d --no-deps --force-recreate $(SERVICE)
 
 remove:
 	$(COMPOSE) down -v
