@@ -1,12 +1,5 @@
-export ECLIPSE_TEMURIN_VERSION := 25-jre
-export KAFKA_VERSION := 4.3.2
-export KEYCLOAK_VERSION := 26.8.2
-export MAVEN_VERSION := 3-eclipse-temurin-25
-export NGINX_VERSION := 1.31-alpine-slim
-export NODE_VERSION := 26-alpine
-export POSTGRES_VERSION := 18.7-alpine
-export REDIS_VERSION := 8-alpine
-export ZAP_PROXY_VERSION := 2.17.1
+-include .env
+export
 
 COMPOSE := docker compose -f docker-compose-basic.yaml
 
@@ -52,12 +45,14 @@ start-all:
 	$(COMPOSE) \
 		-f docker-compose-backend.yaml \
 		-f docker-compose-frontend.yaml \
+		-f docker-compose-microservices.yaml \
 		up -d --build --wait
 
 clean-all:
 	$(COMPOSE) \
 		-f docker-compose-backend.yaml \
 		-f docker-compose-frontend.yaml \
+		-f docker-compose-microservices.yaml \
 		down -v
 
 
