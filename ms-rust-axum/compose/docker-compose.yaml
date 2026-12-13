@@ -1,0 +1,41 @@
+services:
+  ms-rust-axum:
+    build:
+      context: ..
+      dockerfile: Dockerfile.compose
+#      args:
+#        ECLIPSE_TEMURIN_VERSION: ${ECLIPSE_TEMURIN_VERSION}
+#        MAVEN_VERSION: ${MAVEN_VERSION}
+    image: yatc/ms-rust-axum:latest
+    container_name: "ms-rust-axum"
+    hostname: ms-rust-axum
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 512M
+        reservations:
+          cpus: "0.1"
+          memory: 100M
+    environment:
+      TZ: "Europe/Rome"
+#      YATC_DATASOURCE_JDBC_URL: ${POSTGRES_JDBC_URL}
+#      YATC_DATASOURCE_USERNAME: ${POSTGRES_USER}
+#      YATC_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD}
+    ports:
+    - 8080:8080
+    networks:
+    - yatc-internal-network
+#    healthcheck:
+#      test: ["CMD", "curl", "--fail", "--silent", "http://localhost:8080/actuator/health/readiness"]
+#      start_period: 300s
+#      start_interval: 5s
+#      interval: 10s
+#      timeout: 10s
+#      retries: 6
+
+networks:
+  yatc-internal-network:
+    external: true
+    name: yatc-internal-network
