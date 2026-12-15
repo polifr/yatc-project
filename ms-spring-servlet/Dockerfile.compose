@@ -1,4 +1,4 @@
-ARG ECLIPSE_TEMURIN_VERSION
+ARG JAVA_RUNTIME_IMAGE
 ARG MAVEN_VERSION
 
 # Stage 1 - Dipendenze + compilazione
@@ -17,7 +17,7 @@ RUN --mount=type=cache,target=/root/.m2 \
  && cp target/*.jar /opt/app.jar
 
 # Stage 2 - Immagine finale
-FROM eclipse-temurin:${ECLIPSE_TEMURIN_VERSION:-25-jre} AS final
+FROM ${JAVA_RUNTIME_IMAGE:-eclipse-temurin:25-jre} AS final
 
 ENV TZ="Europe/Rome" \
     SPRING_JMX_ENABLED=false

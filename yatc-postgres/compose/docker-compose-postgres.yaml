@@ -5,7 +5,7 @@ volumes:
 services:
   yatc-postgres:
     image: postgres:${POSTGRES_VERSION}
-    container_name: "yatc-postgres"
+    container_name: ${POSTGRES_HOST}
     hostname: ${POSTGRES_HOST}
     restart: unless-stopped
     deploy:

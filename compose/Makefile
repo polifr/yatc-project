@@ -18,9 +18,9 @@ with-frontend:
 	@:
 
 update:
-	docker pull eclipse-temurin:${ECLIPSE_TEMURIN_VERSION}
-	docker pull apache/kafka:${KAFKA_VERSION}
-	docker pull quay.io/keycloak/keycloak:${KEYCLOAK_VERSION}
+	docker pull ${JAVA_RUNTIME_IMAGE}
+	docker pull ${KAFKA_IMAGE}
+	docker pull ${KEYCLOAK_IMAGE}
 	docker pull maven:${MAVEN_VERSION}
 	docker pull nginx:${NGINX_VERSION}
 	docker pull node:${NODE_VERSION}

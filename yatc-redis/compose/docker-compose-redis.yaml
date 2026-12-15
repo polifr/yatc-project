@@ -1,7 +1,7 @@
 services:
   yatc-redis:
     image: redis:${REDIS_VERSION}
-    container_name: yatc-redis
+    container_name: ${REDIS_HOST}
     hostname: ${REDIS_HOST}
     restart: unless-stopped
     command: [ "redis-server", "--maxmemory", "96mb" ]

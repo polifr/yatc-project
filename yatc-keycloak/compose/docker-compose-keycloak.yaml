@@ -1,7 +1,7 @@
 services:
   yatc-keycloak:
-    image: quay.io/keycloak/keycloak:${KEYCLOAK_VERSION}
-    container_name: "yatc-keycloak"
+    image: ${KEYCLOAK_IMAGE}
+    container_name: ${KEYCLOAK_HOST}
     hostname: ${KEYCLOAK_HOST}
     restart: unless-stopped
     command: ["start-dev", "--import-realm"]

@@ -4,7 +4,7 @@ services:
       context: ..
       dockerfile: Dockerfile.compose
       args:
-        ECLIPSE_TEMURIN_VERSION: ${ECLIPSE_TEMURIN_VERSION}
+        JAVA_RUNTIME_IMAGE: ${JAVA_RUNTIME_IMAGE}
         MAVEN_VERSION: ${MAVEN_VERSION}
     image: yatc/ms-spring-servlet:latest
     container_name: "ms-spring-servlet"
