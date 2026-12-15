@@ -21,7 +21,7 @@ RUN --mount=type=cache,target=/root/.m2 \
  && cp target/*.jar /opt/app.jar
 
 # Stage 2 - Immagine finale
-FROM ${JAVA_RUNTIME_IMAGE:-eclipse-temurin:25-jre} AS final
+FROM ${JAVA_RUNTIME_IMAGE:-gcr.io/distroless/java25-debian13:nonroot} AS final
 
 ENV TZ="Europe/Rome" \
     SPRING_JMX_ENABLED=false
