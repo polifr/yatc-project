@@ -5,7 +5,7 @@ services:
       dockerfile: Dockerfile.compose
       args:
         JAVA_RUNTIME_IMAGE: ${JAVA_RUNTIME_IMAGE}
-        MAVEN_VERSION: ${MAVEN_VERSION}
+        MAVEN_IMAGE: ${MAVEN_IMAGE}
     image: yatc/ms-spring-servlet:latest
     container_name: "ms-spring-servlet"
     hostname: ms-spring-servlet
@@ -28,7 +28,7 @@ services:
     networks:
     - yatc-internal-network
     healthcheck:
-      test: ["CMD", "curl", "--fail", "--silent", "http://localhost:8080/actuator/health/readiness"]
+      test: ["CMD", "/hc/wget", "-q", "-O", "/dev/null", "http://localhost:8080/actuator/health/readiness"]
       start_period: 300s
       start_interval: 5s
       interval: 10s

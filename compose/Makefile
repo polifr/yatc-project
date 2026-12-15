@@ -18,10 +18,11 @@ with-frontend:
 	@:
 
 update:
+	docker pull ${BUSYBOX_IMAGE}
 	docker pull ${JAVA_RUNTIME_IMAGE}
 	docker pull ${KAFKA_IMAGE}
 	docker pull ${KEYCLOAK_IMAGE}
-	docker pull maven:${MAVEN_VERSION}
+	docker pull ${MAVEN_IMAGE}
 	docker pull nginx:${NGINX_VERSION}
 	docker pull node:${NODE_VERSION}
 	docker pull postgres:${POSTGRES_VERSION}

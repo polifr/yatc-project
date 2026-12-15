@@ -1,8 +1,12 @@
+ARG BUSYBOX_IMAGE
 ARG JAVA_RUNTIME_IMAGE
-ARG MAVEN_VERSION
+ARG MAVEN_IMAGE
+
+# Stage 0 - Riferimento busybox per tool healthcheck
+FROM ${BUSYBOX_IMAGE:-busybox:1.37-musl} AS busybox
 
 # Stage 1 - Dipendenze + compilazione
-FROM maven:${MAVEN_VERSION:-3-eclipse-temurin-25} AS builder
+FROM ${MAVEN_IMAGE:-maven:3-eclipse-temurin-25} AS builder
 WORKDIR /opt/maven
 
 # Solo il pom: questo layer cambia solo se cambiano le dipendenze
@@ -24,15 +28,8 @@ ENV TZ="Europe/Rome" \
 
 WORKDIR /opt/app
 
-RUN apt-get update \
- && apt-get install -y --no-install-recommends curl \
- && rm -rf /var/lib/apt/lists/* \
- && groupadd -g 2222 -r yatcusr \
- && useradd -u 2222 -g 2222 --no-log-init -r yatcusr
-
-COPY --from=builder --chown=2222:2222 /opt/app.jar /opt/app/app.jar
-
-USER 2222:2222
+COPY --from=builder /opt/app.jar /opt/app/app.jar
+COPY --from=busybox /bin/busybox /hc/wget
 
 EXPOSE 8080 18080
 
