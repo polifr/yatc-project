@@ -15,7 +15,9 @@ COMPOSE      ?= docker compose --env-file $(ENV_FILE) -f $(COMPOSE_FILE)
 export
 
 build:
-	docker build -f ../Dockerfile.compose -t $(IMAGE_NAME):$(IMAGE_TAG) ..
+	docker build -f ../Dockerfile.compose \
+		$(foreach v,$(BUILD_ARGS_NAMES),--build-arg $(v)) \
+		-t $(IMAGE_NAME):$(IMAGE_TAG) ..
 
 clean:
 	docker rmi $(IMAGE_NAME):$(IMAGE_TAG)
