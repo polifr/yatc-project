@@ -4,6 +4,7 @@ services:
       context: ..
       dockerfile: Dockerfile.compose
       args:
+        BUSYBOX_IMAGE: ${BUSYBOX_IMAGE}
         JAVA_RUNTIME_IMAGE: ${JAVA_RUNTIME_IMAGE}
         MAVEN_IMAGE: ${MAVEN_IMAGE}
     image: yatc/gw-spring-cloud:latest
