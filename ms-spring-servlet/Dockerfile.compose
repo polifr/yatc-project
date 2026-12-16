@@ -3,10 +3,10 @@ ARG JAVA_RUNTIME_IMAGE
 ARG MAVEN_IMAGE
 
 # Stage 0 - Riferimento busybox per tool healthcheck
-FROM ${BUSYBOX_IMAGE:-busybox:1.37-musl} AS busybox
+FROM ${BUSYBOX_IMAGE} AS busybox
 
 # Stage 1 - Dipendenze + compilazione
-FROM ${MAVEN_IMAGE:-maven:3-eclipse-temurin-25} AS builder
+FROM ${MAVEN_IMAGE} AS builder
 WORKDIR /opt/maven
 
 # Solo il pom: questo layer cambia solo se cambiano le dipendenze
@@ -21,7 +21,7 @@ RUN --mount=type=cache,target=/root/.m2 \
  && cp target/*.jar /opt/app.jar
 
 # Stage 2 - Immagine finale
-FROM ${JAVA_RUNTIME_IMAGE:-gcr.io/distroless/java25-debian13:nonroot} AS final
+FROM ${JAVA_RUNTIME_IMAGE} AS final
 
 ENV TZ="Europe/Rome" \
     SPRING_JMX_ENABLED=false
