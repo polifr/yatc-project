@@ -1,9 +1,18 @@
 ARG BUSYBOX_IMAGE
 ARG JAVA_RUNTIME_IMAGE
 ARG MAVEN_IMAGE
+ARG HEALTHCHECK_TOOL=false
 
-# Stage 0 - Riferimento busybox per tool healthcheck
-FROM ${BUSYBOX_IMAGE} AS busybox
+# Stage 0a - overlay con busybox come wget
+FROM ${BUSYBOX_IMAGE} AS hc-true
+RUN mkdir -p /overlay/hc && cp /bin/busybox /overlay/hc/wget
+
+# Stage 0b - overlay vuoto
+FROM ${BUSYBOX_IMAGE} AS hc-false
+RUN mkdir -p /overlay
+
+# Selezione dell'overlay in base all'ARG
+FROM hc-${HEALTHCHECK_TOOL} AS hc
 
 # Stage 1 - Dipendenze + compilazione
 FROM ${MAVEN_IMAGE} AS builder
@@ -29,7 +38,7 @@ ENV TZ="Europe/Rome" \
 WORKDIR /opt/app
 
 COPY --from=builder /opt/app.jar /opt/app/app.jar
-COPY --from=busybox /bin/busybox /hc/wget
+COPY --from=hc /overlay/ /
 
 EXPOSE 8080 18080
 
