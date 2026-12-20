@@ -6,8 +6,8 @@ services:
       args:
         BUSYBOX_IMAGE: ${BUSYBOX_IMAGE}
         JAVA_RUNTIME_IMAGE: ${JAVA_RUNTIME_IMAGE}
+        HEALTHCHECK_TOOL: ${HEALTHCHECK_TOOL}
         MAVEN_IMAGE: ${MAVEN_IMAGE}
-        HEALTHCHECK_TOOL: true
     image: yatc/gw-spring-cloud:latest
     container_name: "gw-spring-cloud"
     hostname: gw-spring-cloud
