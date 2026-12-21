@@ -1,2 +1,2 @@
 include:
-- ../fe-angular-material/compose/docker-compose-fe-angular-material.yaml
+- ../fe-angular-material/compose/docker-compose.yaml
