@@ -2,9 +2,11 @@ services:
   ms-spring-servlet:
     build:
       context: ..
-      dockerfile: Dockerfile.compose
+      dockerfile: Dockerfile.distroless
       args:
+        BUSYBOX_IMAGE: ${BUSYBOX_IMAGE}
         JAVA_RUNTIME_IMAGE: ${JAVA_RUNTIME_IMAGE}
+        HEALTHCHECK_TOOL: ${HEALTHCHECK_TOOL}
         MAVEN_IMAGE: ${MAVEN_IMAGE}
     image: yatc/ms-spring-servlet:latest
     container_name: "ms-spring-servlet"
