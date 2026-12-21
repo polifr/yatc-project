@@ -2,10 +2,12 @@ services:
   ms-rust-axum:
     build:
       context: ..
-      dockerfile: Dockerfile.compose
-#      args:
-#        ECLIPSE_TEMURIN_VERSION: ${ECLIPSE_TEMURIN_VERSION}
-#        MAVEN_VERSION: ${MAVEN_VERSION}
+      dockerfile: Dockerfile.distroless
+      args:
+        BUSYBOX_IMAGE: ${BUSYBOX_IMAGE}
+        HEALTHCHECK_TOOL: ${HEALTHCHECK_TOOL}
+        RUST_BUILD_IMAGE: ${RUST_BUILD_IMAGE}
+        RUST_RUNTIME_IMAGE: ${RUST_RUNTIME_IMAGE}
     image: yatc/ms-rust-axum:latest
     container_name: "ms-rust-axum"
     hostname: ms-rust-axum

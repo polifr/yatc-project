@@ -1,5 +1,22 @@
 # Fase 1: Compilazione
-FROM rust:trixie AS builder
+ARG BUSYBOX_IMAGE
+ARG HEALTHCHECK_TOOL=false
+ARG RUST_BUILD_IMAGE
+ARG RUST_RUNTIME_IMAGE
+
+# Stage 0a - overlay con busybox come wget
+FROM ${BUSYBOX_IMAGE} AS hc-true
+RUN mkdir -p /overlay/hc && cp /bin/busybox /overlay/hc/wget
+
+# Stage 0b - overlay vuoto
+FROM ${BUSYBOX_IMAGE} AS hc-false
+RUN mkdir -p /overlay
+
+# Selezione dell'overlay in base all'ARG
+FROM hc-${HEALTHCHECK_TOOL} AS hc
+
+# Stage 1 - Dipendenze + compilazione
+FROM ${RUST_BUILD_IMAGE} AS builder
 
 # Imposta la cartella di lavoro
 WORKDIR /app
@@ -28,14 +45,15 @@ RUN --mount=type=cache,target=/usr/local/cargo/registry \
     && strip /app/target/release/ms-rust-axum \
     && cp /app/target/release/ms-rust-axum /app/tmp-docker/ms-rust-axum
 
-# Fase 2: Creazione dell'immagine finale
-FROM debian:trixie-slim AS release
+# Stage 2 - Immagine finale
+FROM ${RUST_RUNTIME_IMAGE} AS release
 
 # Imposta la cartella di lavoro
 WORKDIR /app
 
 # Copia solo il binario compilato dalla fase precedente
 COPY --from=builder /app/tmp-docker/ms-rust-axum /app
+COPY --from=hc /overlay/ /
 
 # Copia i file di configurazione
 COPY .env.* /app
@@ -45,10 +63,6 @@ EXPOSE 8080
 
 # Imposta la variabile di ambiente per le configurazioni di default dell'immagine
 ENV ENV_FILENAME=".env.dc"
-
-RUN groupadd -g 2222 -r yatcusr
-RUN useradd -u 2222 -g 2222 --no-log-init -r yatcusr
-USER 2222:2222
 
 # Comando di esecuzione
 ENTRYPOINT ["/app/ms-rust-axum"]
