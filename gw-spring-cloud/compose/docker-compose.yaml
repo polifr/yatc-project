@@ -28,7 +28,7 @@ services:
     networks:
     - yatc-internal-network
     healthcheck:
-      test: ["CMD", "/hc/wget", "-q", "-O", "/dev/null", "http://localhost:8080/actuator/health/readiness"]
+      test: ["CMD", "/hc/wget", "-q", "-O", "/dev/null", "http://localhost:18080/actuator/health/readiness"]
       start_period: 300s
       start_interval: 5s
       interval: 10s
