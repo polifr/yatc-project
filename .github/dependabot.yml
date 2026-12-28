@@ -20,7 +20,7 @@ updates:
       springdoc:
         applies-to: version-updates
         patterns:
-          - "springdoc.version"
+          - "org.springdoc:*"
   - package-ecosystem: "cargo"
     directories:
       - ms-rust-axum
