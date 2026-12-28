@@ -46,3 +46,42 @@ updates:
       - ms-node-express
     schedule:
       interval: "weekly"
+    groups:
+      angular:
+        patterns:
+          - "@angular/*"
+          - "@angular-devkit/*"
+      angular-test:
+        patterns:
+          - "karma"
+          - "karma-*"
+          - "jasmine-core"
+          - "@types/jasmine"
+      react:
+        patterns:
+          - "react"
+          - "react-dom"
+      testing-library:
+        patterns:
+          - "@testing-library/*"
+      eslint:
+        patterns:
+          - "eslint"
+          - "eslint-*"
+          - "@eslint/*"
+          - "typescript-eslint"
+          - "globals"
+          - "prettier"
+      express:
+        patterns:
+          - "express"
+          - "@types/express"
+      security-tools:
+        patterns:
+          - "@cyclonedx/*"
+          - "owasp-dependency-check"
+    ignore:
+      - dependency-name: "@angular/*"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@angular-devkit/*"
+        update-types: ["version-update:semver-major"]
