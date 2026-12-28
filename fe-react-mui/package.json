@@ -40,7 +40,7 @@
     ]
   },
   "devDependencies": {
-    "@cyclonedx/cyclonedx-npm": "^4.0.0",
+    "@cyclonedx/cyclonedx-npm": "^7.0.1",
     "owasp-dependency-check": "^1.0.0"
   }
 }
