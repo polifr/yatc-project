@@ -13,6 +13,14 @@ updates:
         patterns:
           - "org.springframework.boot:spring-boot-starter-parent"
           - "org.springframework.cloud:spring-cloud-dependencies"
+      maven-wrapper:
+        applies-to: version-updates
+        patterns:
+          - "org.apache.maven.wrapper:maven-wrapper"
+      springdoc:
+        applies-to: version-updates
+        patterns:
+          - "springdoc.version"
   - package-ecosystem: "cargo"
     directories:
       - ms-rust-axum
